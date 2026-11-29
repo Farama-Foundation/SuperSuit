@@ -28,6 +28,16 @@ class SB3VecEnvWrapper(VecEnvWrapper):
         dones = np.array(
             [terminations[i] or truncations[i] for i in range(len(terminations))]
         )
+        # SB3 only bootstraps from `terminal_observation` when an episode was
+        # cut short, which it reads from `TimeLimit.truncated` (as set by its own
+        # DummyVecEnv / SubprocVecEnv). Copy each info: they may share one dict.
+        infos = [
+            {
+                **info,
+                "TimeLimit.truncated": bool(truncations[i] and not terminations[i]),
+            }
+            for i, info in enumerate(infos)
+        ]
         return observations, rewards, dones, infos
 
     def env_is_wrapped(self, wrapper_class, indices=None):
