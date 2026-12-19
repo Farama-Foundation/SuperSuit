@@ -32,12 +32,20 @@ def MakeCPUAsyncConstructor(max_num_cpus):
                 num_envs_alloced = end_idx
 
             cat_env_fns = [call_wrap(ConcatVecEnv, env_fns) for env_fns in env_cpu_div]
+            # ConcatVecEnv seeds its envs seed, seed + 1, ..., so each worker starts after the envs of the workers
+            # before it. This gives every env the same seed as with num_cpus=0.
+            seed_offsets = []
+            num_fns_before = 0
+            for env_fns in env_cpu_div:
+                seed_offsets.append(num_fns_before)
+                num_fns_before += len(env_fns)
             return ProcConcatVec(
                 cat_env_fns,
                 obs_space,
                 act_space,
                 num_fns * envs_per_env,
                 example_env.metadata,
+                seed_offsets=seed_offsets,
             )
 
         return constructor

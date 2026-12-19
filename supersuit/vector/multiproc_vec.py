@@ -116,11 +116,23 @@ def async_loop(
 
 class ProcConcatVec(gymnasium.vector.VectorEnv):
     def __init__(
-        self, vec_env_constrs, observation_space, action_space, tot_num_envs, metadata
+        self,
+        vec_env_constrs,
+        observation_space,
+        action_space,
+        tot_num_envs,
+        metadata,
+        seed_offsets=None,
     ):
         self.observation_space = observation_space
         self.action_space = action_space
         self.num_envs = num_envs = tot_num_envs
+        # seed_offsets[i] is added to the seed of reset for the i-th worker. Each worker seeds its own envs
+        # seed, seed + 1, ..., so the offset of a worker must be the number of envs in the workers before it.
+        if seed_offsets is None:
+            seed_offsets = list(range(len(vec_env_constrs)))
+        assert len(seed_offsets) == len(vec_env_constrs)
+        self.seed_offsets = list(seed_offsets)
         self.metadata = metadata
 
         self.shared_obs = create_shared_memory(self.observation_space, n=self.num_envs)
@@ -176,7 +188,7 @@ class ProcConcatVec(gymnasium.vector.VectorEnv):
     def reset(self, seed=None, options=None):
         for i, pipe in enumerate(self.pipes):
             if seed is not None:
-                pipe.send(("reset", (seed + i, options)))
+                pipe.send(("reset", (seed + self.seed_offsets[i], options)))
             else:
                 pipe.send(("reset", (seed, options)))
 

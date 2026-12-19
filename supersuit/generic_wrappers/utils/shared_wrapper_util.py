@@ -46,8 +46,11 @@ class shared_wrapper_aec(BaseWrapper):
         self._cur_seed = seed
         self._cur_options = options
 
+        # modifiers for each agent has a different seed
         for mod in self.modifiers.values():
-            mod.reset(seed=seed, options=options)
+            mod.reset(seed=self._cur_seed, options=options)
+            if self._cur_seed is not None:
+                self._cur_seed += 1
         super().reset(seed=seed, options=options)
 
         self.add_modifiers(self.agents)
@@ -114,8 +117,12 @@ class shared_wrapper_parr(BaseParallelWrapper):
 
         observations, infos = super().reset(seed=seed, options=options)
         self.add_modifiers(self.agents)
+        # modifiers for each agent has a different seed
+        self._cur_seed = seed
         for agent, mod in self.modifiers.items():
-            mod.reset(seed=seed, options=options)
+            mod.reset(seed=self._cur_seed, options=options)
+            if self._cur_seed is not None:
+                self._cur_seed += 1
         observations = {
             agent: self.modifiers[agent].modify_obs(obs)
             for agent, obs in observations.items()
