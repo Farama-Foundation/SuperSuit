@@ -5,40 +5,21 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Farama-Foundation/SuperSuit/master/supersuit-text.png" width="500px"/>
+    <img src="https://raw.githubusercontent.com/Farama-Foundation/SuperSuit/main/supersuit-text.png" width="500px"/>
 </p>
 
-**Aug 11, 2025: This project is semi-depricated, and is unmaintained except for being kept operational with new versions of PettingZoo until the relevant functionality can be merged into pettingzoo.wrappers.**
+**SuperSuit is in maintenance mode.** The project is kept working with PettingZoo during the transition. New preprocessing work belongs in PettingZoo and Gymnasium.
 
-SuperSuit introduces a collection of small functions which can wrap reinforcement learning environments to do preprocessing ('microwrappers').
-We support Gymnasium for single agent environments and PettingZoo for multi-agent environments (both AECEnv and ParallelEnv environments).
+## Migrating an existing project
 
+- **PettingZoo** — See the [wrapper and training migration guide](https://github.com/Farama-Foundation/PettingZoo/blob/main/docs/api/wrappers/supersuit_wrappers.md) for AEC and Parallel class names, frame history settings, fixed agent slots and Stable-Baselines3 training. Import preprocessing classes from `pettingzoo.wrappers`. Parallel vector runners live in `pettingzoo.utils.vector` and the optional SB3 adapter lives in `pettingzoo.utils.sb3`.
+- **Single-agent Gymnasium** — Start with [Gymnasium wrappers](https://gymnasium.farama.org/api/wrappers/) and [vector environments](https://gymnasium.farama.org/api/vector/). Check observation shapes, padding, action bounds and reset behavior before reusing a trained policy.
+- **Reproducing an experiment** — Keep your working environment pinned until you have compared seeded trajectories and the spaces expected by your model. The guide follows PettingZoo's development branch. Check its [released versions](https://github.com/Farama-Foundation/PettingZoo/releases) for the APIs you need. PettingZoo 1.28.0 lacks the public wrapper module and native vector runners.
 
-Using it with Gymnasium to convert space invaders to have a grey scale observation space and stack the last 4 frames looks like:
+[Retirement is tracked in PettingZoo #1482](https://github.com/Farama-Foundation/PettingZoo/issues/1482). Archiving this repository is a separate step after the replacements ship.
 
-```
-import gymnasium
-from supersuit import color_reduction_v0, frame_stack_v1
-
-env = gymnasium.make('SpaceInvaders-v0')
-
-env = frame_stack_v1(color_reduction_v0(env, 'full'), 4)
-```
-
-Similarly, using SuperSuit with PettingZoo environments looks like
-
-```
-from pettingzoo.butterfly import pistonball_v0
-env = pistonball_v0.env()
-
-env = frame_stack_v1(color_reduction_v0(env, 'full'), 4)
-```
-
-
-**Please note**: Once the planned wrapper rewrite of Gymnasium is complete and the vector API is stabilized, this project will be deprecated and rewritten as part of a new wrappers package in PettingZoo and the vectorized API will be redone, taking inspiration from the functionality currently in Gymnasium.
-
-## Installing SuperSuit
-To install SuperSuit from pypi:
+## Installing SuperSuit for existing projects
+To install SuperSuit from PyPI, run
 
 ```
 python3 -m venv env
