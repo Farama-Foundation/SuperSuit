@@ -39,3 +39,8 @@ def test_homogenize_observations():
     obs = np.zeros([5, 4])
     hom_space_box = homogenize_spaces(box_spaces)
     assert homogenize_observations(hom_space_box, obs).shape == (10, 4)
+
+
+def test_homogenize_discrete_observations():
+    hom_space_discrete = homogenize_spaces(discrete_spaces)
+    assert homogenize_observations(hom_space_discrete, 4) == 4
