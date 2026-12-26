@@ -16,6 +16,8 @@
 - **Single-agent Gymnasium** — Start with [Gymnasium wrappers](https://gymnasium.farama.org/api/wrappers/) and [vector environments](https://gymnasium.farama.org/api/vector/). Check observation shapes, padding, action bounds and reset behavior before reusing a trained policy.
 - **Reproducing an experiment** — Keep your working environment pinned until you have compared seeded trajectories and the spaces expected by your model. The guide follows PettingZoo's development branch. Check its [released versions](https://github.com/Farama-Foundation/PettingZoo/releases) for the APIs you need. PettingZoo 1.28.0 lacks the public wrapper module and native vector runners.
 
+**Check episode endings when migrating `black_death_v3`.** The SuperSuit 3.11.0 tag can miss an ending when only termination or truncation is true. [The fix on main](https://github.com/Farama-Foundation/SuperSuit/pull/265) detects either cause but reports a shared flag for both. PettingZoo's `BlackDeathParallelV4` keeps the causes separate. Check time-limit bootstrapping before resuming training.
+
 [Retirement is tracked in PettingZoo #1482](https://github.com/Farama-Foundation/PettingZoo/issues/1482). Archiving this repository is a separate step after the replacements ship.
 
 ## Installing SuperSuit for existing projects
