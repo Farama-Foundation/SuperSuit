@@ -1,5 +1,5 @@
 import numpy as np
-from pettingzoo.butterfly import knights_archers_zombies_v10
+from pettingzoo.butterfly import knights_archers_zombies_v11
 
 from supersuit import vectorize_aec_env_v0
 
@@ -12,12 +12,12 @@ def recursive_equal(info1, info2):
 
 def test_identical():
     def env_fn():
-        return knights_archers_zombies_v10.env()  # ,20)
+        return knights_archers_zombies_v11.env()  # ,20)
 
     n_envs = 2
     # single threaded
-    env1 = vectorize_aec_env_v0(knights_archers_zombies_v10.env(), n_envs)
-    env2 = vectorize_aec_env_v0(knights_archers_zombies_v10.env(), n_envs, num_cpus=1)
+    env1 = vectorize_aec_env_v0(knights_archers_zombies_v11.env(), n_envs)
+    env2 = vectorize_aec_env_v0(knights_archers_zombies_v11.env(), n_envs, num_cpus=1)
     env1.reset(seed=42)
     env2.reset(seed=42)
 
