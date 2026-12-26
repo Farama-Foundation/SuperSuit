@@ -41,7 +41,7 @@ testing = [
     "stable-baselines3>=2.0.0",
     "moviepy>=1.0.0",
     "mpe2>=1.0.0",
-    "pettingzoo>=1.26.0",
+    "pettingzoo>=1.27.0",
     "AutoROM"
 ]
 
