@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name="SuperSuit"
-description="Wrappers for Gymnasium and PettingZoo"
+description="Legacy RL wrappers in maintenance mode. See PettingZoo and Gymnasium for new projects."
 readme="README.md"
 requires-python = ">= 3.9"
 authors = [{ name = "Farama Foundation", email = "contact@farama.org" }]
@@ -41,12 +41,14 @@ testing = [
     "stable-baselines3>=2.0.0",
     "moviepy>=1.0.0",
     "mpe2>=1.0.0",
-    "pettingzoo>=1.26.0",
+    "pettingzoo>=1.27.0",
     "AutoROM"
 ]
 
 [project.urls]
 Homepage = "https://farama.org"
+"Migration Guide" = "https://github.com/Farama-Foundation/PettingZoo/blob/main/docs/api/wrappers/supersuit_wrappers.md"
+"Gymnasium Wrappers" = "https://gymnasium.farama.org/api/wrappers/"
 Repository = "https://github.com/Farama-Foundation/SuperSuit"
 "Bug Report" = "https://github.com/Farama-Foundation/SuperSuit/issues"
 
