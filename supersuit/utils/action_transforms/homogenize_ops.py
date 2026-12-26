@@ -98,6 +98,6 @@ def homogenize_observations(obs_space, obs):
     if isinstance(obs_space, spaces.Box):
         return pad_to(obs, obs_space.shape, 0)
     elif isinstance(obs_space, spaces.Discrete):
-        return obs_space
+        return obs
     else:
         assert False
