@@ -123,7 +123,7 @@ def test_terminal_obs_are_returned():
 
 def test_infos_are_dict_not_list():
     """Gymnasium vector envs must return infos as a dict (issue #249)."""
-    env = simple_spread_v3.parallel_env()
+    env = simple_spread.parallel_env()
     env = pettingzoo_env_to_vec_env_v1(env)
 
     obss, infos = env.reset(seed=0)
@@ -138,7 +138,7 @@ def test_record_episode_statistics_compatible():
     """RecordEpisodeStatistics requires dict infos (issue #249 / CleanRL)."""
     from gymnasium.wrappers.vector import RecordEpisodeStatistics
 
-    env = simple_spread_v3.parallel_env(max_cycles=5)
+    env = simple_spread.parallel_env(max_cycles=5)
     env = pettingzoo_env_to_vec_env_v1(env)
     env = RecordEpisodeStatistics(env)
 
@@ -170,12 +170,12 @@ def test_infos_dict_through_concat_vec_envs():
     """concat_vec_envs_v1 must also return dict infos for Gymnasium wrappers."""
     from gymnasium.wrappers.vector import RecordEpisodeStatistics
 
-    env = simple_spread_v3.parallel_env(max_cycles=5)
+    env = simple_spread.parallel_env(max_cycles=5)
     env = pettingzoo_env_to_vec_env_v1(env)
     env = concat_vec_envs_v1(env, 2)
     assert isinstance(env.reset(seed=0)[1], dict)
 
-    env = simple_spread_v3.parallel_env(max_cycles=5)
+    env = simple_spread.parallel_env(max_cycles=5)
     env = pettingzoo_env_to_vec_env_v1(env)
     env = concat_vec_envs_v1(env, 2)
     env = RecordEpisodeStatistics(env)
