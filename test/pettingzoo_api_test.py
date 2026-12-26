@@ -144,20 +144,23 @@ def test_resize_dtype_parallel(env_fn, wrapper_kwargs):
     parallel_api_test(env)
 
 
-@pytest.mark.parametrize(
-    "env_fn",
-    atari
-    + butterfly
-    + [v for k, v in sisl_environments.items() if k != "sisl/multiwalker_v9"],
-)
-def test_dtype(env_fn):
-    env = supersuit.dtype_v0(env_fn.env(), np.int32)
+# Multiwalker's observation space is unbounded. Infinite bounds cannot
+# be cast to int32 portably. Keep testing both APIs with a floating cast.
+dtype_cases = [(env, np.int32) for env in atari + butterfly] + [
+    (env, np.float64 if name.startswith("sisl/multiwalker_v") else np.int32)
+    for name, env in sisl_environments.items()
+]
+
+
+@pytest.mark.parametrize("env_fn, dtype", dtype_cases)
+def test_dtype(env_fn, dtype):
+    env = supersuit.dtype_v0(env_fn.env(), dtype)
     api_test(env)
 
 
-@pytest.mark.parametrize("env_fn", atari + butterfly + sisl)
-def test_dtype_parallel(env_fn):
-    env = supersuit.dtype_v0(env_fn.parallel_env(), np.int32)
+@pytest.mark.parametrize("env_fn, dtype", dtype_cases)
+def test_dtype_parallel(env_fn, dtype):
+    env = supersuit.dtype_v0(env_fn.parallel_env(), dtype)
     parallel_api_test(env)
 
 
