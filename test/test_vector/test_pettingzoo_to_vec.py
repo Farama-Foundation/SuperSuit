@@ -1,15 +1,16 @@
 import copy
+from test.mpe_compat import simple_spread
 
 import numpy as np
 import pytest
-from mpe2 import simple_spread_v3, simple_world_comm_v3
-from pettingzoo.butterfly import knights_archers_zombies_v10
+from mpe2 import simple_world_comm_v3
+from pettingzoo.butterfly import knights_archers_zombies_v11
 
 from supersuit import black_death_v3, concat_vec_envs_v1, pettingzoo_env_to_vec_env_v1
 
 
 def test_good_env():
-    env = simple_spread_v3.parallel_env()
+    env = simple_spread.parallel_env()
     max_num_agents = len(env.possible_agents)
     env = pettingzoo_env_to_vec_env_v1(env)
     assert env.num_envs == max_num_agents
@@ -38,7 +39,7 @@ def test_good_env():
 
 def test_good_vecenv():
     num_envs = 2
-    env = simple_spread_v3.parallel_env()
+    env = simple_spread.parallel_env()
     max_num_agents = len(env.possible_agents) * num_envs
     env = pettingzoo_env_to_vec_env_v1(env)
     env = concat_vec_envs_v1(env, num_envs)
@@ -72,7 +73,7 @@ def test_bad_action_spaces_env():
 
 
 def test_env_black_death_assertion():
-    env = knights_archers_zombies_v10.parallel_env(spawn_rate=50, max_cycles=2000)
+    env = knights_archers_zombies_v11.parallel_env(spawn_delay=50, max_cycles=2000)
     env = pettingzoo_env_to_vec_env_v1(env)
     with pytest.raises(AssertionError):
         for i in range(100):
@@ -83,7 +84,7 @@ def test_env_black_death_assertion():
 
 
 def test_env_black_death_wrapper():
-    env = knights_archers_zombies_v10.parallel_env(spawn_rate=50, max_cycles=300)
+    env = knights_archers_zombies_v11.parallel_env(spawn_delay=50, max_cycles=300)
     env = black_death_v3(env)
     env = pettingzoo_env_to_vec_env_v1(env)
     env.reset()
@@ -97,7 +98,7 @@ def test_terminal_obs_are_returned():
     If we reach (and pass) the end of the episode, the last observation is returned in the info dict.
     """
     max_cycles = 300
-    env = knights_archers_zombies_v10.parallel_env(spawn_rate=50, max_cycles=300)
+    env = knights_archers_zombies_v11.parallel_env(spawn_delay=50, max_cycles=300)
     env = black_death_v3(env)
     env = pettingzoo_env_to_vec_env_v1(env)
     env.reset(seed=42)
